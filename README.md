@@ -1,10 +1,15 @@
-# Go-WXPush - 微信消息推送服务 (基于golang)
+# Go-WXPush - 微信消息推送服务 (基于golang) ![Docker Pulls](https://img.shields.io/docker/pulls/hezhizheng/go-wxpush?style=for-the-badge&logo=docker&logoColor=white&label=Downloads&color=blue)
 
 这是一个基于 golang 开发的微信测试公众号模板消息推送服务。它提供了一个简单的 API 接口，让您可以轻松地通过 HTTP 请求将消息推送到指定的微信用户。
 
 <p align="center">
 <img src="https://s2.loli.net/2026/01/23/sZNu9dCtIkFS4D7.png">
 </p>
+
+## 🚀 广告
+自用机场推荐,不贵、稳定、晚高峰不卡 [TaiShan Net](https://jp.taishan.pro/register?code=sy3Mfx19)
+
+![xxx](https://i.ibb.co/5xB4Hp1V/Pix-Pin-2026-03-03-00-26-53.jpg)
 
 ## ✨ 特性
 
@@ -13,9 +18,8 @@
 ✅ 每天 10 万次额度，个人用不完  
 ✅ 真正的微信原生弹窗 + 声音提醒  
 ✅ 支持多用户  
-✅ 提供免费服务[https://push.hzz.cool](https://push.hzz.cool)（请勿滥用）  
-✅ 跳转稳定，自带消息详情页面 (默认使用[https://push.hzz.cool/detail](https://push.hzz.cool/detail), 可自己部署后使用参数替换)  
-✅ 可无限换皮肤 (使用项目[wxpushSkin](https://github.com/frankiejun/wxpushSkin))  感谢 [frankiejun/wxpush](https://github.com/frankiejun/wxpush)
+✅ 提供免费服务[https://push.hzzio.top](https://push.hzzio.top)（请勿滥用）  
+✅ 跳转稳定，自带消息详情页面 (默认使用[https://push.hzzio.top/detail](https://push.hzzio.top/detail), 可自己部署后使用参数替换)
 
 ## ⚠️ 部署条件
 
@@ -38,8 +42,8 @@
 ### [下载编译好的文件启动](https://github.com/hezhizheng/go-wxpush/releases/)
 
 - 启动参数
-    * 命令行启动参数(可不加，启动之后直接在url上拼接参数也可)  `./go-wxpush_windows_amd64.exe -port "5566" -title "测试标题" -content "测试内容" -appid "xxx" -secret "xxx" -userid "xxx-k08" -template_id "xxx-Ks_PwGm--GSzllU" -base_url "https://push.hzz.cool"`
-    *  url请求参数(get)  `与命令行参数名称一致` `/wxsend?appid=xxx&secret=xxx&userid=xxx-k08&template_id=xxx-Ks_PwGm--GSzllU&base_url=https://push.hzz.cool&content=保持微笑，代码无 bug！`
+    * 命令行启动参数(可不加，启动之后直接在url上拼接参数也可)  `./go-wxpush_windows_amd64.exe -port "5566" -title "测试标题" -content "测试内容" -appid "xxx" -secret "xxx" -userid "xxx-k08" -template_id "xxx-Ks_PwGm--GSzllU" -base_url "https://push.hzzio.top"`
+    *  url请求参数(get)  `与命令行参数名称一致` `/wxsend?appid=xxx&secret=xxx&userid=xxx-k08&template_id=xxx-Ks_PwGm--GSzllU&base_url=https://push.hzzio.top&content=保持微笑，代码无 bug！`
 
 ### 自行编译可执行文件(跨平台)
 
@@ -193,3 +197,9 @@ curl --location --request POST 'http://127.0.0.1:5566/wxsend' \
 ## 📜 许可证
 
 本项目采用 [MIT License](./LICENSE.txt) 开源许可证。
+
+## 📁 相关项目
+
+- [frankiejun/wxpush](https://github.com/frankiejun/wxpush) (特别感谢)
+- [wxpushSkin](https://github.com/frankiejun/wxpushSkin)
+- [gotify的微信消息服务](https://github.com/Wuqiyang312/gotify-wechat-plugin)
