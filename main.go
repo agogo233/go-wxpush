@@ -2,6 +2,7 @@ package main
 
 import (
 	"crypto/tls"
+	"crypto/x509"
 	"embed"
 	"encoding/json"
 	"flag"
@@ -57,6 +58,24 @@ type TemplateMessageRequest struct {
 type WechatAPIResponse struct {
 	Errcode int    `json:"errcode"`
 	Errmsg  string `json:"errmsg"`
+}
+
+// 创建安全的HTTP客户端，启用证书验证
+func createSecureHTTPClient() (*http.Client, error) {
+	caCertPool, err := x509.SystemCertPool()
+	if err != nil {
+		return nil, fmt.Errorf("failed to load system cert pool: %v", err)
+	}
+
+	return &http.Client{
+		Transport: &http.Transport{
+			TLSClientConfig: &tls.Config{
+				RootCAs:    caCertPool,
+				MinVersion: tls.VersionTLS12,
+			},
+		},
+		Timeout: 30 * time.Second,
+	}, nil
 }
 
 func main() {
@@ -237,11 +256,10 @@ func getAccessToken(appid, secret string) (string, error) {
 		return "", err
 	}
 
-	// 忽略证书验证
-	client := &http.Client{
-		Transport: &http.Transport{
-			TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
-		},
+	// 创建安全的HTTP客户端
+	client, err := createSecureHTTPClient()
+	if err != nil {
+		return "", fmt.Errorf("failed to create HTTP client: %v", err)
 	}
 
 	// 发送POST请求
@@ -314,11 +332,10 @@ func sendTemplateMessage(accessToken string, params RequestParams) (WechatAPIRes
 		return WechatAPIResponse{}, err
 	}
 
-	// 忽略证书验证
-	client := &http.Client{
-		Transport: &http.Transport{
-			TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
-		},
+	// 创建安全的HTTP客户端
+	client, err := createSecureHTTPClient()
+	if err != nil {
+		return WechatAPIResponse{}, fmt.Errorf("failed to create HTTP client: %v", err)
 	}
 
 	// 发送POST请求
